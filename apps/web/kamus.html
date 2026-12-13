@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign Flow - Kamus</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<script src="js/nav.js"></script>
+<body>
+  <nav class="nav">
+    <a href="index.html">Terjemah</a>
+    <a href="kamus.html">Kamus</a>
+    <a href="admin.html">Latih</a>
+    <a href="kelola.html">Kelola</a>
+  </nav>
+
+  <h1>Kamus Isyarat</h1>
+  <div class="form">
+    <input id="cari" placeholder="Cari huruf atau kata...">
+    <select id="filter">
+      <option value="">Semua</option>
+      <option value="huruf">Huruf</option>
+      <option value="kata">Kata</option>
+    </select>
+  </div>
+  <p id="info"></p>
+  <div id="grid" class="grid"></div>
+
+  <script type="module" src="js/kamus.js"></script>
+</body>
+</html>

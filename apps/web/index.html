@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign Flow</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<script src="js/nav.js"></script>
+<body>
+  <nav class="nav">
+  <a href="index.html">Terjemah</a>
+  <a href="kamus.html">Kamus</a>
+  <a href="admin.html">Latih</a>
+  <a href="kelola.html">Kelola</a>
+</nav>
+
+  <h1>Sign Flow</h1>
+  <div>
+    <button id="btnStart">Mulai Kamera</button>
+    <button id="btnStop" disabled>Hentikan Kamera</button>
+    <button id="btnFlip">Ganti Kamera</button>
+    <button id="btnClear">Hapus Riwayat</button>
+  </div>
+  <p id="status">Menunggu...</p>
+
+  <div class="stage">
+    <video id="video" autoplay playsinline muted></video>
+    <canvas id="overlay"></canvas>
+  </div>
+
+  <div id="hasil">...</div>
+  <p id="info"></p>
+  <p>Riwayat: <span id="riwayat"></span></p>
+  <p class="note">Sign Flow adalah alat bantu dasar dan tidak menggantikan juru bahasa isyarat profesional.</p>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

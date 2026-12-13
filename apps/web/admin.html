@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign Flow - Latih Gestur</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<script src="js/nav.js"></script>
+<body>
+  <nav class="nav">
+  <a href="index.html">Terjemah</a>
+  <a href="kamus.html">Kamus</a>
+  <a href="admin.html">Latih</a>
+  <a href="kelola.html">Kelola</a>
+</nav>
+
+  <h1>Latih Gestur</h1>
+
+  <div class="form">
+    <input id="label" placeholder="Label (mis. A atau Halo)">
+    <select id="kategori">
+      <option value="huruf">huruf</option>
+      <option value="kata">kata</option>
+    </select>
+    <input id="terjemahan" placeholder="Teks terjemahan (kosong = sama dengan label)">
+  </div>
+
+  <div>
+    <button id="btnStart">Mulai Kamera</button>
+    <button id="btnStop">Hentikan Kamera</button>
+    <button id="btnFlip">Ganti Kamera</button>
+  </div>
+  <div>
+    <button id="btnOne">Ambil 1 Sampel</button>
+    <button id="btnAuto">Rekam 20 Sampel</button>
+  </div>
+  
+  <div>
+    <label for="timer">Timer sebelum mulai:</label>
+  <select id="timer">
+    <option value="0">Langsung</option>
+    <option value="3" selected>3 detik</option>
+    <option value="5">5 detik</option>
+    <option value="10">10 detik</option>
+  </select>
+</div>
+<div id="countdown"></div>
+
+  <p id="status">Menunggu...</p>
+  <p><span id="handInfo">Tangan terdeteksi: 0</span> | Jumlah sampel gestur ini: <b id="count">0</b></p>
+
+  <div class="stage">
+    <video id="video" autoplay playsinline muted></video>
+    <canvas id="overlay"></canvas>
+  </div>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

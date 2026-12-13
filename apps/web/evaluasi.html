@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign Flow - Evaluasi</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="nav">
+    <a href="index.html">Terjemah</a>
+    <a href="kamus.html">Kamus</a>
+    <a href="admin.html">Latih</a>
+    <a href="kelola.html">Kelola</a>
+    <a href="evaluasi.html">Evaluasi</a>
+  </nav>
+
+  <h1>Evaluasi Sistem</h1>
+
+  <div class="panel">
+    <h2>Pengaturan</h2>
+    <div class="row">
+      <label>k <input id="k" class="num" type="number" value="5" min="1" max="15"></label>
+      <label>Batas jarak <input id="maxDist" class="num" type="number" value="2" step="0.1" min="0.5"></label>
+      <label>Data uji (%) <input id="frac" class="num" type="number" value="30" min="10" max="50"></label>
+    </div>
+    <p id="dataInfo" class="hint">Memuat data...</p>
+  </div>
+
+  <div class="panel">
+    <h2>1. Uji akurasi dari data tersimpan</h2>
+    <p class="hint">Sampel paling akhir tiap gestur dipakai sebagai data uji, sisanya sebagai data latih. Pembagian ini mensimulasikan sesi rekaman baru, jadi lebih jujur daripada mengacak.</p>
+    <button id="btnOffline" class="primary">Jalankan uji data</button>
+    <div id="offlineOut"></div>
+  </div>
+
+  <div class="panel">
+    <h2>2. Uji langsung lewat kamera</h2>
+    <p class="hint">Pilih gestur target, tunjukkan isyaratnya, tunggu hasil muncul, <b>turunkan tangan</b>, lalu ulangi (minimal 20 kali per gestur). Tiap hasil yang diterima verifier dihitung sebagai satu percobaan.</p>
+    <div class="row">
+      <label>Gestur target <select id="target"></select></label>
+    </div>
+    <div>
+      <button id="btnLive" class="primary">Mulai Kamera</button>
+      <button id="btnLiveStop" disabled>Hentikan Kamera</button>
+      <button id="btnReset">Reset hitungan</button>
+    </div>
+    <p id="liveStatus" class="hint"></p>
+    <div id="liveStats" class="stats"></div>
+    <p id="liveSalah" class="hint"></p>
+    <div class="stage">
+      <video id="video" autoplay playsinline muted></video>
+      <canvas id="overlay"></canvas>
+    </div>
+  </div>
+
+  <script type="module" src="js/evaluasi.js"></script>
+</body>
+</html>
