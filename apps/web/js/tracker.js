@@ -43,7 +43,9 @@ export async function createTracker({ video, canvas, onFrame }) {
     canvas.height = video.videoHeight;
     lastTime = -1;
     // Kamera depan ditampilkan seperti cermin, kamera belakang tidak
-    video.parentElement.classList.toggle("rear", facing === "environment");
+    const settings = stream.getVideoTracks()[0].getSettings();
+    const mode = settings.facingMode || facing;
+    video.parentElement.classList.toggle("rear", mode === "environment");
   }
 
   function loop() {
