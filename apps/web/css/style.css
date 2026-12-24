@@ -139,6 +139,7 @@ input:focus, select:focus { border-color: var(--indigo); outline: 3px solid rgba
   border-radius: 28px;
   overflow: hidden;
   box-shadow: 0 24px 48px -24px rgba(26, 31, 77, 0.5);
+   transform: scaleX(-1);
 }
 .stage video { display: block; width: 100%; height: auto; background: var(--ink); }
 .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -213,6 +214,7 @@ b { color: var(--indigo); }
   height: auto;
   background: var(--ink);
   border-radius: 10px;
+  transform: scaleX(-1);
 }
 .card h3 {
   margin: 12px 0 2px;
