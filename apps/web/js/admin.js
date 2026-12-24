@@ -106,18 +106,6 @@ navigator.mediaDevices.enumerateDevices().then((devices) => {
   if (kamera < 2) $("btnFlip").hidden = true;
 });
 
-$("btnOne").addEventListener("click", async () => {
-  if (busy) return;
-  busy = true;
-  try {
-    await countdown();
-    setStatus((await saveSample()) ? "Sampel tersimpan." : "Tidak ada tangan terdeteksi.");
-  } catch (e) {
-    setStatus(e.message);
-  }
-  busy = false;
-});
-
 $("btnAuto").addEventListener("click", async () => {
   if (busy) return;
   busy = true;
