@@ -75,6 +75,10 @@ await loadDataset();
 $("btnStart").addEventListener("click", async () => {
   try {
     await tracker.start();
+        const cams = (await navigator.mediaDevices.enumerateDevices()).filter(
+      (d) => d.kind === "videoinput"
+    );
+    $("btnFlip").hidden = cams.length < 2;
     $("btnStart").disabled = true;
     $("btnStop").disabled = false;
   } catch (e) {
@@ -96,11 +100,6 @@ $("btnFlip").addEventListener("click", async () => {
   } catch (e) {
     statusEl.textContent = "Gagal mengganti kamera.";
   }
-});
-
-navigator.mediaDevices.enumerateDevices().then((devices) => {
-  const kamera = devices.filter((d) => d.kind === "videoinput").length;
-  if (kamera < 2) $("btnFlip").hidden = true;
 });
 
 $("btnClear").addEventListener("click", () => {

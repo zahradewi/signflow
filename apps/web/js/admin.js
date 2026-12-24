@@ -82,6 +82,10 @@ async function saveSample() {
 $("btnStart").addEventListener("click", async () => {
   try {
     await tracker.start();
+        const cams = (await navigator.mediaDevices.enumerateDevices()).filter(
+      (d) => d.kind === "videoinput"
+    );
+    $("btnFlip").hidden = cams.length < 2;
     setStatus("Kamera aktif.");
   } catch (e) {
     setStatus("Gagal: izin kamera ditolak atau kamera tidak tersedia.");
@@ -101,10 +105,6 @@ $("btnFlip").addEventListener("click", async () => {
   }
 });
 
-navigator.mediaDevices.enumerateDevices().then((devices) => {
-  const kamera = devices.filter((d) => d.kind === "videoinput").length;
-  if (kamera < 2) $("btnFlip").hidden = true;
-});
 
 $("btnAuto").addEventListener("click", async () => {
   if (busy) return;

@@ -299,3 +299,23 @@ td button { padding: 8px 12px; font-size: 13px; }
 .stat b.ok { color: #1f9d78; }
 .stat b.bad { color: var(--danger); }
 button.primary { background: var(--indigo); border-color: var(--indigo); color: #fff; }
+
+.icon-btn {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.icon-btn[hidden] { display: none; }
+.icon-btn svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
