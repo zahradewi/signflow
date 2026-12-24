@@ -29,17 +29,6 @@
   <div>
     <button id="btnStart">Mulai Kamera</button>
     <button id="btnStop">Hentikan Kamera</button>
-   <button id="btnFlip" class="icon-btn" hidden title="Ganti kamera" aria-label="Ganti kamera">
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-    <rect x="7" y="9" width="10" height="7.5" rx="1.5"/>
-    <path d="M10 9l.7-1.3h2.6l.7 1.3"/>
-    <circle cx="12" cy="12.75" r="2"/>
-    <path d="M2.64 10.35A9.5 9.5 0 0 1 18.7 5.28"/>
-    <path d="M14.9 5.3h3.8V1.5"/>
-    <path d="M21.36 13.65A9.5 9.5 0 0 1 5.3 18.72"/>
-    <path d="M9.1 18.7H5.3v3.8"/>
-  </svg>
-</button>
   </div>
   <div>
     <button id="btnAuto">Rekam 20 Sampel</button>
@@ -59,10 +48,23 @@
   <p id="status">Menunggu...</p>
   <p><span id="handInfo">Tangan terdeteksi: 0</span> | Jumlah sampel gestur ini: <b id="count">0</b></p>
 
+ <div class="stage-wrap">
   <div class="stage">
     <video id="video" autoplay playsinline muted></video>
     <canvas id="overlay"></canvas>
   </div>
+  <button id="btnFlip" class="icon-btn flip-float" hidden title="Ganti kamera" aria-label="Ganti kamera">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="7" y="9" width="10" height="7.5" rx="1.5"/>
+      <path d="M10 9l.7-1.3h2.6l.7 1.3"/>
+      <circle cx="12" cy="12.75" r="2"/>
+      <path d="M2.64 10.35A9.5 9.5 0 0 1 18.7 5.28"/>
+      <path d="M14.9 5.3h3.8V1.5"/>
+      <path d="M21.36 13.65A9.5 9.5 0 0 1 5.3 18.72"/>
+      <path d="M9.1 18.7H5.3v3.8"/>
+    </svg>
+  </button>
+</div>
 
   <script type="module" src="js/admin.js"></script>
 </body>
